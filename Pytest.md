@@ -67,7 +67,7 @@ def test_cant_create_product_if_anonymous(as_anonymous):
 Как правило, сериалайзеры лучше не тестировать отдельно от API, потому что это делает тесты искусственными. В сериалайзерах по умолчанию нет request и context. Если контекст сформировать руками ещё допустимо, то делать руками реквест для теста сериалайзера — это уже слишком сильная искусственность тестов, от этого тесты начинают тестировать не продакшеновый код, а написанный для тестов же. По этим причинам на уровне сериалайзеров лучше не тестировать. Однако бывают отдельные случаи, когда тестирование на уровне сериалайзера избавляет от дублирования на уровне API, например если какая-то валидация используется более чем в одном эндпоинте. В этом случае надо писать тесты на уровне сериалайзера и тестировать его validated_data после вызова `.is_valid()`:
 
 ```python
-def test_validate_title_validation_error(modifier, option):
+def test_validate_title_validation_error():
     data = {"title": "Big Mac"}
 
     serializer = ProductSerializer(data=data)
@@ -92,7 +92,7 @@ def test_validate_title_validation_error(modifier, option):
 Тесты RPC сводятся к проверке 1) формата входных данных, 2) формата выходных данных, 3) нейминга методов, 4) фактов вызова процессоров:
 
 ```python
-def test_reserve_order_items_call_order_items_reserver(mocker, product, stoplist_product, place_id):
+def test_reserve_order_items_call_order_items_reserver(mocker, product, place_id):
     order_items_reserver_init = mocker.spy(OrderItemsReserver, "__init__")
     reservation_service = worker_factory(ReservationService)
 
